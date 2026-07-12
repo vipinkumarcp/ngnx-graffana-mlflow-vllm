@@ -1,0 +1,10 @@
+global:
+  scrape_interval: 5s # Scrape metrics every 5 seconds
+  evaluation_interval: 30s
+
+scrape_configs:
+  - job_name: 'vllm'
+    static_configs:
+      # In Docker Compose, services can be reached by their service name.
+      # vLLM exposes metrics on port 8000 by default.
+      - targets: ['vllm:8000']
